@@ -1,0 +1,10 @@
+# ── Brew (Mac + Linux + WSL) ─────────────────────────
+{{- if eq .chezmoi.os "darwin" }}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{- else }}
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{- end }}
+
+export EDITOR="vim"
+export PAGER="less"
+export PATH="$HOME/.local/bin:$PATH"

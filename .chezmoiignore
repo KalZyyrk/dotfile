@@ -1,0 +1,8 @@
+.config/personal/
+.config/work/
+.oh-my-zsh/# Ignorer les changements internes des externals
+.oh-my-zsh/custom/themes/powerlevel10k/
+# Ignorer tout OMZ sauf custom
+.oh-my-zsh/*
+!.oh-my-zsh/custom
+!.oh-my-zsh/custom/**

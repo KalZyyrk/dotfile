@@ -1,0 +1,11 @@
+{{- $work := false -}}
+{{- if or (eq .chezmoi.os "windows") (env "IS_WORK_MACHINE") -}}
+{{-   $work = true -}}
+{{- else -}}
+{{-   $work = (promptBool "Machine pro ?") -}}
+{{- end -}}
+
+[data]
+  work = {{ $work }}
+  os   = {{ .chezmoi.os | quote }}
+  arch = {{ .chezmoi.arch | quote }}

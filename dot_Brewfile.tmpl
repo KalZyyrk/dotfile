@@ -1,0 +1,50 @@
+# ── Outils essentiels ─────────────────────────────────────────────────────────
+brew "git"
+brew "vim"
+brew "fzf"
+brew "bat"
+brew "ripgrep"
+brew "fd"
+brew "jq"
+brew "yq"
+brew "wget"
+brew "tree"
+brew "hexyl"
+brew "chezmoi"
+brew "topgrade"
+brew "pipx"
+brew "go"
+brew "python@3.13"
+brew "redis"
+brew "sqlite"
+
+# ── Libs système nécessaires pour le reste ────────────────────────────────────
+brew "openssl@3"
+brew "readline"
+brew "pcre2"
+
+# ── Kubernetes / Cloud ────────────────────────────────────────────────────────
+brew "kubernetes-cli"
+brew "kubectx"
+brew "k9s"
+brew "helm"
+brew "kustomize"
+brew "skaffold"
+brew "argocd"
+brew "stern"
+brew "minikube"
+
+# ── Infra ─────────────────────────────────────────────────────────────────────
+brew "terraform"
+brew "ansible"
+brew "ansible-lint"
+brew "qemu"
+
+{{ if eq .chezmoi.os "darwin" }}
+cask "ghostty"
+{{ else if eq .chezmoi.os "linux" }}
+# Linux natif uniquement, pas WSL
+{{ if not (env "WSL_DISTRO_NAME") }}
+brew "ghostty"
+{{ end }}
+{{ end }}

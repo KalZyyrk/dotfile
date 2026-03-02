@@ -1,0 +1,64 @@
+# Enable Powerlevel10k instant prompt
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# ── PATH de base ─────────────────────────────────────────────────────────────
+export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
+export PATH="$PATH:/sbin:/usr/sbin"
+export PATH="$HOME/go/bin:/usr/local/go/bin:$PATH"
+
+# ── Oh My Zsh ────────────────────────────────────────────────────────────────
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+plugins=(
+  git
+  z
+  git-auto-fetch
+  gitfast
+  common-aliases
+  zsh-autosuggestions
+  command-not-found
+  ssh
+  sudo
+  zsh-syntax-highlighting
+  {{ if eq .chezmoi.os "darwin" }}macos{{ end }}
+)
+
+source $ZSH/oh-my-zsh.sh
+
+# ── Editor ───────────────────────────────────────────────────────────────────
+export EDITOR=vim
+
+# ── Brew (cross-platform) ────────────────────────────────────────────────────
+{{ if eq .chezmoi.os "darwin" }}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ else }}
+# Linux / WSL
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+{{ end }}
+
+# ── Powerlevel10k ────────────────────────────────────────────────────────────
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# ── Work (chargé en dernier pour permettre les surcharges) ───────────────────
+WORK_DIR="$HOME/.config/work"
+
+if [[ -d "$WORK_DIR" ]]; then
+  [[ -f "$WORK_DIR/.env"     ]] && source "$WORK_DIR/.env"
+  [[ -f "$WORK_DIR/.aliases" ]] && source "$WORK_DIR/.aliases"
+
+  # Client actif via symlink
+  ACTIVE="$WORK_DIR/active"
+  if [[ -L "$ACTIVE" && -d "$ACTIVE" ]]; then
+    [[ -f "$ACTIVE/.env"     ]] && source "$ACTIVE/.env"
+    [[ -f "$ACTIVE/.aliases" ]] && source "$ACTIVE/.aliases"
+  fi
+fi
+
+# ── Perso local (non versionné) ───────────────────────────────────────────────
+{{ if not .work }}
+[[ -f "$HOME/.config/personal/.env"     ]] && source "$HOME/.config/personal/.env"
+[[ -f "$HOME/.config/personal/.aliases" ]] && source "$HOME/.config/personal/.aliases"
+{{ end }}

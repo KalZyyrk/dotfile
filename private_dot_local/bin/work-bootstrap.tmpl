@@ -1,0 +1,39 @@
+{{- if not .work -}}
+#!/bin/bash
+echo "❌ Pas une machine pro"
+exit 1
+{{- else -}}
+#!/bin/bash
+# Bootstrap initial d'une machine pro
+set -e
+
+WORK_DIR="$HOME/.config/work"
+
+echo "🚀 Bootstrap machine pro..."
+
+# Créer la structure
+mkdir -p "$WORK_DIR/clients/none"
+touch "$WORK_DIR/.env"
+touch "$WORK_DIR/.aliases"
+touch "$WORK_DIR/Brewfile"
+cat > "$WORK_DIR/.gitconfig.inc" <<EOF
+[user]
+  name = "Ton Nom"
+  email = "toi@boite.com"
+[http]
+  sslCAInfo = $WORK_DIR/certs/boite-ca.pem
+EOF
+
+mkdir -p "$WORK_DIR/certs"
+
+# Symlink sur none par défaut
+ln -sfn "$WORK_DIR/clients/none" "$WORK_DIR/active"
+
+echo ""
+echo "✅ Structure créée dans $WORK_DIR"
+echo ""
+echo "Prochaines étapes :"
+echo "  1. Remplir ~/.config/work/.env (tokens, URLs internes)"
+echo "  2. Remplir ~/.config/work/Brewfile (outils boite)"
+echo "  3. Créer un client : work-new-client <nom>"
+{{- end -}}

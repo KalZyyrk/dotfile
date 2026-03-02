@@ -1,0 +1,30 @@
+# Function
+
+fz(){cd "$(fd -t d | fzf)"}
+
+{{ if eq .chezmoi.os "linux" }}
+if command -v explorer.exe >/dev/null; then
+  function explorer() {
+    p="${1:=.}"
+    wp="$(wslpath -w $p)"
+    explorer.exe "$wp"
+  }
+fi
+{{ end }}
+
+# Installer tous les packages selon le contexte
+brew-setup() {
+  echo "📦 Installation packages communs..."
+  brew bundle --file="$HOME/.Brewfile"
+
+  if [[ -f "$HOME/.config/work/Brewfile" ]]; then
+    echo "💼 Installation packages boite..."
+    brew bundle --file="$HOME/.config/work/Brewfile"
+  fi
+
+  local bf="$HOME/.config/work/active/Brewfile"
+  if [[ -f "$bf" ]]; then
+    echo "🏢 Installation packages client actif..."
+    brew bundle --file="$bf"
+  fi
+}

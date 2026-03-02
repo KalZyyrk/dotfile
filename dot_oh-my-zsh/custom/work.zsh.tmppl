@@ -1,0 +1,92 @@
+{{- if not .work -}}
+# Pas une machine pro, fichier vide
+{{- else -}}
+# ── Work / Client management ──────────────────────────────────────────────────
+
+WORK_DIR="$HOME/.config/work"
+
+# Switcher de client
+work-switch() {
+  local client="$WORK_DIR/clients/$1"
+  if [[ ! -d "$client" ]]; then
+    echo "❌ Client '$1' introuvable. Clients disponibles :"
+    ls "$WORK_DIR/clients/"
+    return 1
+  fi
+  ln -sfn "$client" "$WORK_DIR/active"
+  echo "✅ Client actif : $1"
+  source ~/.zshrc
+}
+
+# Roll-off propre
+work-rolloff() {
+  mkdir -p "$WORK_DIR/clients/none"
+  ln -sfn "$WORK_DIR/clients/none" "$WORK_DIR/active"
+  echo "✅ Roll-off effectué, aucun client actif"
+  source ~/.zshrc
+}
+
+# Statut actuel
+work-status() {
+  echo "── Work status ──────────────────────────────"
+  if [[ -L "$WORK_DIR/active" && -d "$WORK_DIR/active" ]]; then
+    local client=$(basename $(readlink "$WORK_DIR/active"))
+    if [[ "$client" == "none" ]]; then
+      echo "🔴 Aucun client actif (roll-off)"
+    else
+      echo "🟢 Client actif : $client"
+    fi
+  else
+    echo "⚠️  Symlink 'active' manquant — lance work-switch <client>"
+  fi
+  echo ""
+  echo "Clients disponibles :"
+  ls "$WORK_DIR/clients/" | grep -v "^none$" | sed 's/^/  - /'
+}
+
+# Installer les Brewfiles selon le contexte
+work-brew() {
+  if [[ -f "$WORK_DIR/Brewfile" ]]; then
+    echo "💼 Installation packages boite..."
+    brew bundle --file="$WORK_DIR/Brewfile"
+  fi
+
+  local bf="$WORK_DIR/active/Brewfile"
+  if [[ -f "$bf" ]]; then
+    local client=$(basename $(readlink "$WORK_DIR/active"))
+    echo "🏢 Installation packages client : $client"
+    brew bundle --file="$bf"
+  else
+    echo "ℹ️  Pas de Brewfile pour le client actif"
+  fi
+}
+
+# Setup initial d'un nouveau client
+work-new-client() {
+  local client="$1"
+  if [[ -z "$client" ]]; then
+    echo "Usage: work-new-client <nom-client>"
+    return 1
+  fi
+  local dir="$WORK_DIR/clients/$client"
+  mkdir -p "$dir"
+  touch "$dir/.env"
+  touch "$dir/.aliases"
+  touch "$dir/Brewfile"
+  cat > "$dir/.gitconfig.inc" <<EOF
+[user]
+  email = "toi@$client.com"
+EOF
+  echo "✅ Client '$client' créé dans $dir"
+  echo "📝 Pense à remplir : .env, .aliases, Brewfile, .gitconfig.inc"
+  work-switch "$client"
+}
+
+# Autocompletion pour work-switch
+_work_switch_completion() {
+  local clients=($(ls "$WORK_DIR/clients/" 2>/dev/null | grep -v "^none$"))
+  _describe 'clients' clients
+}
+compdef _work_switch_completion work-switch
+{{- end -}}
+

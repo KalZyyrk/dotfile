@@ -1,0 +1,20 @@
+[user]
+  name  = "Hischke Ulysse"
+  email = "ulysse.hischke.dev@gmail.com"
+
+[core]
+  editor = vim
+
+[pull]
+  rebase = true
+
+[init]
+  defaultBranch = master
+
+# Surcharge boite (si fichier présent)
+[includeIf "gitdir/i:~/work/"]
+  path = ~/.config/work/.gitconfig.inc
+
+# Surcharge client actif (via symlink)
+[includeIf "gitdir/i:~/work/clients/"]
+  path = ~/.config/work/active/.gitconfig.inc

@@ -17,6 +17,22 @@ brew-setup() {
   echo "📦 Installation packages communs..."
   brew bundle --file="$HOME/.Brewfile"
 
+  local pattern="$HOME/.config/brew/.Brewfile-*"
+  echo $pattern
+  for bf in $~pattern; do
+    if [[ -f "$bf" ]]; then 
+      local name="${bf##*Brewfile-}"
+      echo -n "🍺 Installer les packages '$name' ? [y/N] "
+      read -r answer
+      if [[ "${answer:l}" == "y" ]]; then
+        echo "📦 Installation packages '$name' ..."
+        brew bundle --file="$bf"
+      else
+        echo "⏩ '$name' ignoré."
+      fi
+    fi
+  done
+ 
   if [[ -f "$HOME/.config/work/Brewfile" ]]; then
     echo "💼 Installation packages boite..."
     brew bundle --file="$HOME/.config/work/Brewfile"

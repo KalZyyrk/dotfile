@@ -12,33 +12,17 @@ brew "tree"
 brew "hexyl"
 brew "chezmoi"
 brew "topgrade"
-brew "pipx"
 brew "go"
-brew "python@3.13"
-brew "redis"
-brew "sqlite"
+brew "watchexec"
+brew "atuin"
+brew "eza"
+brew "httpie"
+brew "icdiff"
 
 # ── Libs système nécessaires pour le reste ────────────────────────────────────
 brew "openssl@3"
 brew "readline"
 brew "pcre2"
-
-# ── Kubernetes / Cloud ────────────────────────────────────────────────────────
-brew "kubernetes-cli"
-brew "kubectx"
-brew "k9s"
-brew "helm"
-brew "kustomize"
-brew "skaffold"
-brew "argocd"
-brew "stern"
-brew "minikube"
-
-# ── Infra ─────────────────────────────────────────────────────────────────────
-brew "terraform"
-brew "ansible"
-brew "ansible-lint"
-brew "qemu"
 
 {{ if eq .chezmoi.os "darwin" }}
 cask "ghostty"

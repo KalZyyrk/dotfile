@@ -57,8 +57,18 @@ if [[ -d "$WORK_DIR" ]]; then
   fi
 fi
 
+
+# opencode
+export PATH=/home/ulysse-hischke/.opencode/bin:$PATH
+
+. "$HOME/.local/share/../bin/env"
+
 # ── Perso local (non versionné) ───────────────────────────────────────────────
 {{ if not .work }}
 [[ -f "$HOME/.config/personal/.env"     ]] && source "$HOME/.config/personal/.env"
 [[ -f "$HOME/.config/personal/.aliases" ]] && source "$HOME/.config/personal/.aliases"
 {{ end }}
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="/home/ulysse-hischke/.sdkman"
+[[ -s "/home/ulysse-hischke/.sdkman/bin/sdkman-init.sh" ]] && source "/home/ulysse-hischke/.sdkman/bin/sdkman-init.sh"

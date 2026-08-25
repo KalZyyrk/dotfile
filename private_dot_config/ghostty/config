@@ -1,6 +1,3 @@
-{{- if .work -}}
-# Pas de Ghostty sur machine pro
-{{- else -}}
 # Ghostty config
 
 background-opacity = 0.85
@@ -17,4 +14,3 @@ shell-integration = none
 
 auto-update = check
 auto-update-channel = stable
-{{- end -}}
